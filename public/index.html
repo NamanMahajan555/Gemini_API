@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gemini Voice (Local)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      html, body { margin: 0; font-family: system-ui, Arial; background:#0b1220; color:#e8eefc; }
+      .wrap { max-width: 800px; margin: 40px auto; padding: 0 16px; }
+      h1 { margin: 0 0 8px; }
+      .row { display: flex; gap: 12px; align-items: center; margin: 12px 0 20px; }
+      button { padding: 10px 14px; border-radius: 10px; border: 1px solid #2a3a5a; background:#12203a; color:#e8eefc; cursor: pointer; }
+      button:disabled{ opacity:.5; cursor:not-allowed; }
+      #status { font-size: 12px; opacity: .7; }
+      .panel { background:#0e1a33; border:1px solid #223357; border-radius: 12px; padding: 12px; margin-top: 12px; min-height: 80px; white-space: pre-wrap; }
+      textarea { width: 100%; height: 80px; border-radius: 10px; border:1px solid #2a3a5a; background:#0e1a33; color:#e8eefc; padding:10px; }
+      .small { font-size: 12px; opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🎙️ Gemini Voice (Local)</h1>
+      <div id="status">Idle</div>
+
+      <div class="row">
+        <button id="micBtn">🎤 Start Talking</button>
+        <button id="stopBtn" disabled>⏹ Stop</button>
+        <button id="clearBtn">🧹 Clear</button>
+        <button id="stopSpeakBtn" disabled>Stop Speaking</button>
+      </div>
+
+      <div class="small">You can also type instead of speaking:</div>
+      <div class="row">
+        <textarea id="inputText" placeholder="Type your question here…"></textarea>
+        <button id="sendBtn">Send</button>
+      </div>
+
+      <h3>You said</h3>
+      <div id="you" class="panel"></div>
+
+      <h3>Gemini replied</h3>
+      <div id="bot" class="panel"></div>
+
+      <audio id="tts" hidden></audio>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
